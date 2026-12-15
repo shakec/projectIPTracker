@@ -8,25 +8,54 @@
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
   
-  <title>Frontend Mentor | IP Address Tracker</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+  <title>IP C U | IP Address Tracker</title>
 </head>
+
 <body>
 
-  IP Address Tracker
+  <!-- Container for header and search bar -->
+  <section id="hero">
+    <img src="../resources/images/pattern-bg-desktop.png" alt="">
+    <h1 class="header">IP Address Tracker</h1>
+    <div class="search-container">
+      <input type="text" class="search" aira-placeholder="Search for any IP address or domain">
+      <!-- adding url in css -->
+      <button class="btn-icon"></button>
+    </div>
 
-  Search for any IP address or domain
+  </section>
 
-  IP Address
-  Location
-  Timezone
-    UTC <!-- add offset value dynamically using the API -->
-  ISP
+  <!-- information bar that floats above both the hero and map sections -->
+  <section id="floating-info">
+
+    <div class="ip-address">
+      <h5 class="label">IP Address</h5>
+      <p class="searched-ip"></p>
+    </div>
+
+    <div class="location">
+      <h5 class="label">Location</h5>
+      <p class="searched-address"></p>
+    </div>
+
+    <div class="timezone">
+      <h5 class="label">Timezone</h5>
+      <p class="searched-timezone">
+        UTC <!-- add offset value dynamically using the API -->
+      </p>
+    </div>
+
+    <div class="isp">
+      <h5 class="label">ISP</h5>
+      <p class="searched-isp"></p>
+    </div>
+
+  </section>
+
+  <!-- bottom section where the map displays -->
+  <section id="map-display">
+    <!-- dynamically added map via LeafletJS -->
+  </section>
   
   <div class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
