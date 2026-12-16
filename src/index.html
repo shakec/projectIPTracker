@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <!-- BootStrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
   
@@ -15,37 +19,39 @@
 
   <!-- Container for header and search bar -->
   <section id="hero">
+
     <img src="../resources/images/pattern-bg-desktop.png" alt="">
-    <h1 class="header">IP Address Tracker</h1>
-    <div class="search-container">
-      <input type="text" class="search" aira-placeholder="Search for any IP address or domain">
+    <!-- Remember to float this above the image -->
+    <form id="search-container" class="">
+      <label for="search" class="header">IP Address Tracker</label>
+      <input type="text" name="search" id="search" class="search" aira-placeholder="Search for any IP address or domain">
       <!-- adding url in css -->
       <button class="btn-icon"></button>
-    </div>
+    </form>
 
   </section>
 
   <!-- information bar that floats above both the hero and map sections -->
-  <section id="floating-info">
+  <section id="floating-info" class="">
 
-    <div class="ip-address">
+    <div id="ip-address" class="">
       <h5 class="label">IP Address</h5>
       <p class="searched-ip"></p>
     </div>
 
-    <div class="location">
+    <div id="location" class="">
       <h5 class="label">Location</h5>
       <p class="searched-address"></p>
     </div>
 
-    <div class="timezone">
+    <div id="timezone" class="">
       <h5 class="label">Timezone</h5>
       <p class="searched-timezone">
         UTC <!-- add offset value dynamically using the API -->
       </p>
     </div>
 
-    <div class="isp">
+    <div id="isp" class="">
       <h5 class="label">ISP</h5>
       <p class="searched-isp"></p>
     </div>
