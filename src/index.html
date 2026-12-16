@@ -10,10 +10,11 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 
   <!-- Leaflet API -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
-	<script type="importmap">
-		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
-	</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+	integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous">
+  </script>
 
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -72,10 +73,9 @@
   <!-- bottom section where the map displays -->
   <section id="map-display">
     <div id="map" style="height: 400px"></div>
-    <script type="module" src="">
-      import {LeafletMap, TileLayer} from 'leaflet'
+    <script type="module" src="./app.js">
+      // dynamically added map via LeafletJS
     </script>
-    <!-- dynamically added map via LeafletJS -->
   </section>
   
   <div class="attribution">
