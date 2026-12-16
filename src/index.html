@@ -22,38 +22,43 @@
 
     <img src="../resources/images/pattern-bg-desktop.png" alt="">
     <!-- Remember to float this above the image -->
-    <form id="search-container" class="">
-      <label for="search" class="header">IP Address Tracker</label>
-      <input type="text" name="search" id="search" class="search" aira-placeholder="Search for any IP address or domain">
-      <!-- adding url in css -->
-      <button class="btn-icon"></button>
-    </form>
+    <div id="search-container" class="container">
+      <h3>IP Address Tracker</h3>
+      <div class="container text-center">
+        <div class="row">
+          <input type="text" class="form-control form-control-lg col" placeholder="Search for any IP address or domain" aira-label="Search for any IP address or domain">
+          <button type="button" id="btn-icon" class="btn col"></button>
+        </div>
+      </div>
+    </div>
 
   </section>
 
   <!-- information bar that floats above both the hero and map sections -->
-  <section id="floating-info" class="">
+  <section id="floating-info" class="container text-center shadow-sm p-3 mb-5 bg-body-tertiary rounded">
 
-    <div id="ip-address" class="">
-      <h5 class="label">IP Address</h5>
-      <p class="searched-ip"></p>
-    </div>
+    <div id="row" class="row">
+      <div id="ip-address" class="col">
+        <h5 class="label">IP Address</h5>
+        <p class="searched-ip"></p>
+      </div>
 
-    <div id="location" class="">
-      <h5 class="label">Location</h5>
-      <p class="searched-address"></p>
-    </div>
+      <div id="location" class="col">
+        <h5 class="label">Location</h5>
+        <p class="searched-address"></p>
+      </div>
 
-    <div id="timezone" class="">
-      <h5 class="label">Timezone</h5>
-      <p class="searched-timezone">
-        UTC <!-- add offset value dynamically using the API -->
-      </p>
-    </div>
+      <div id="timezone" class="col">
+        <h5 class="label">Timezone</h5>
+        <p class="searched-timezone">
+          UTC <!-- add offset value dynamically using the API -->
+        </p>
+      </div>
 
-    <div id="isp" class="">
-      <h5 class="label">ISP</h5>
-      <p class="searched-isp"></p>
+      <div id="isp" class="col">
+        <h5 class="label">ISP</h5>
+        <p class="searched-isp"></p>
+      </div>
     </div>
 
   </section>
