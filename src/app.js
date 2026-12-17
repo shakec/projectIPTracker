@@ -1,3 +1,13 @@
+const myKey = config.MyAPIKey
+
+// creating variables
+let ipSearch = document.getElementById('ip-search')
+let ipAddress = document.getElementById('ip-address')
+let ipLocation = document.getElementById('ip-location')
+let ipTimezone = document.getElementById('ip-timezone')
+let ipISP = document.getElementById('ip-isp')
+const btn = document.getElementById('icon-btn')
+
 // map window display
 const map = L.map('map', {
     center: [51.505, -0.09],
@@ -11,3 +21,16 @@ L.tileLayer('https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key=rD
 
 // add marker
 const marker = L.marker([51.5, -0.09]).addTo(map)
+
+// fetch api ip geolocation data
+// base url: https://geo.ipify.org/api/v2/country?apiKey=at_HTjAHXgzADmwUdGUhk95FtQpqeIul&ipAddress=8.8.8.8
+
+// wire the input to the api with a function?
+
+const apiUrl = `https://geo.ipify.org/api/v2/country?apiKey=${myKey}&ipAddress=${ipSearch.value}`
+
+fetch(`https://geo.ipify.org/api/v2/country?apiKey=${myKey}`)
+    .then(response => response.json())
+    .then(data => console.log("Fetched data: ", data))
+    .catch(error => console.error("Fetch error: ", error))
+

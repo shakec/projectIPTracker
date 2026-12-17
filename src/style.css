@@ -6,7 +6,7 @@ body {
     margin: 0 auto
 }
 
-#btn-icon {
+#icon-btn {
     background-image: url('../resources/images/icon-arrow.svg');
     background-repeat: no-repeat;
     background-position: left 8px center;

@@ -17,7 +17,8 @@
   </script>
 
   <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js" defer></script>
   
   <title>IP C U | IP Address Tracker</title>
 </head>
@@ -33,8 +34,8 @@
       <h3>IP Address Tracker</h3>
       <div class="container text-center">
         <div class="row">
-          <input type="text" class="form-control form-control-lg col" placeholder="Search for any IP address or domain" aira-label="Search for any IP address or domain">
-          <button type="button" id="btn-icon" class="btn col"></button>
+          <input id="ip-search" type="text" class="form-control form-control-lg col" placeholder="Search for any IP address or domain" aira-label="Search for any IP address or domain">
+          <button type="button" id="icon-btn" class="btn col"></button>
         </div>
       </div>
     </div>
@@ -50,19 +51,19 @@
         <p class="searched-ip"></p>
       </div>
 
-      <div id="location" class="col">
+      <div id="ip-location" class="col">
         <h5 class="label">Location</h5>
         <p class="searched-address"></p>
       </div>
 
-      <div id="timezone" class="col">
+      <div id="ip-timezone" class="col">
         <h5 class="label">Timezone</h5>
         <p class="searched-timezone">
           UTC <!-- add offset value dynamically using the API -->
         </p>
       </div>
 
-      <div id="isp" class="col">
+      <div id="ip-isp" class="col">
         <h5 class="label">ISP</h5>
         <p class="searched-isp"></p>
       </div>
@@ -73,9 +74,7 @@
   <!-- bottom section where the map displays -->
   <section id="map-display">
     <div id="map" style="height: 400px"></div>
-    <script type="module" src="./app.js">
-      // dynamically added map via LeafletJS
-    </script>
+    <!-- dynamically added map via LeafletJS -->
   </section>
   
   <div class="attribution">
