@@ -1,3 +1,4 @@
+// hiding api key
 const myKey = config.MyAPIKey
 
 // creating variables
@@ -34,3 +35,30 @@ fetch(`https://geo.ipify.org/api/v2/country?apiKey=${myKey}`)
     .then(data => console.log("Fetched data: ", data))
     .catch(error => console.error("Fetch error: ", error))
 
+// displaying results **found a cool shorthand way to write ipAddress.textContent = ipAddress.textContent + data.ip
+function displayResults(data) {
+    ipAddress.textContent += data.ip
+    ipLocation.textContent += `${data.city}, ${data.country_name}, ${data.zipcode}`
+    ipTimezone.textContent += data.time_zone.offset
+    ipISP.textContent += data.isp
+
+    let lat = data.latitude
+    let long = data.longitude
+
+    mapArea(lat, long)
+}
+
+// wiring the button to event listen
+btn.addEventListener('click', (event) => {
+    event.preventDefault()
+    fetch(apiUrl)
+        .then(response => response.json())
+        .then(data => {
+            if(data.ip !== undefined){
+                displayResults(data)
+            } else {
+                alert("Enter a valid IP address.")
+            }
+        },
+    )
+})
