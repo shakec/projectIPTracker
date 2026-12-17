@@ -2,9 +2,9 @@
 .attribution { font-size: 11px; text-align: center; }
 .attribution a { color: hsl(228, 45%, 44%); }
 
-body {
+/* body {
     margin: 0 auto
-}
+} */
 
 #icon-btn {
     background-image: url('../resources/images/icon-arrow.svg');
@@ -12,4 +12,9 @@ body {
     background-position: left 8px center;
     background-color: #000;
     border-style: none;
+    border-radius: 0 8px 8px 0;
 } 
+
+#ip-search {
+    border-radius: 8px 0 0 8px
+}
