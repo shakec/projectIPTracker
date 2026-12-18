@@ -44,6 +44,35 @@ function displayResults(data) {
     mapArea(loc.lat, loc.lng)
 }
 
+async function fetchIPData(query = '') {
+    const url = new URL('https://geo.ipify.org/api/v2/country,city')
+    url.searchParams.set('apiKey', MyAPIKeyIP)
+
+    // defining variable to set up a conditional to check for whitespace 
+    const trimmed = query.trim()
+    if (trimmed) {
+        url.searchParams.set(isDomain(trimmed) ? 'domain' : 'ipAddress', trimmed)
+    }
+    
+    // throw error if fetching fails 
+    const response = await fetch(url)
+    const data = await response.json()
+    if (!response.ok || !data.ip) {
+        throw new Error(data.messages || `The request timedout (${response.status})`)
+    }
+    return data
+}
+
+async function runLookup(query = '') {
+    try {
+        const data = await fetchIPData(query)
+        displayResults(data)
+    } catch (error) {
+        console.error(error)
+        alert('Enter a valid IP address or domain')
+    }
+}
+
 
 // wiring the button to event listen
 btn.addEventListener('click', (event) => {
