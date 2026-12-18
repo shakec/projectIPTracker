@@ -2,8 +2,14 @@
 .attribution { font-size: 11px; text-align: center; }
 .attribution a { color: hsl(228, 45%, 44%); }
 
-/* body {
-    margin: 0 auto
+
+body {
+    font-family: Rubik;
+}
+
+/* #content {
+    z-index: 100px;
+    margin-bottom: 300px;
 } */
 
 #icon-btn {
@@ -17,4 +23,9 @@
 
 #ip-search {
     border-radius: 8px 0 0 8px
+}
+
+.label {
+    text-transform: uppercase;
+    font-size: small;
 }

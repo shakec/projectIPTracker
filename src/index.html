@@ -1,85 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  <!-- BootStrap CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
 
-  <!-- Leaflet API -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
-	integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous">
-  </script>
+    <!-- Custom font: Rubik -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet"> 
+    
+    <!-- BootStrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="style.css">
-  <script src="config.js"></script>
-  <script type="module" src="app.js" defer></script>
-  
-  <title>IP C U | IP Address Tracker</title>
-</head>
+    <!-- Leaflet API -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous">
+    </script>
 
-<body>
+    <link rel="stylesheet" href="style.css">
+    <script src="config.js"></script>
+    <script type="module" src="app.js" defer></script>
+    
+    <title>IP C U | IP Address Tracker</title>
+  </head>
 
-  <!-- Container for header and search bar -->
-  <section id="hero">
+  <body>
 
-    <img src="../resources/images/pattern-bg-desktop.png" alt="">
-    <!-- Remember to float this above the image -->
-    <div id="search-container" class="container">
-      <h3>IP Address Tracker</h3>
-      <div class="container text-center">
-        <div class="row">
-          <input id="ip-search" type="text" class="form-control form-control-lg col" placeholder="Search for any IP address or domain" aira-label="Search for any IP address or domain">
-          <button type="button" id="icon-btn" class="btn btn-sm col-1"></button>
+    <!-- Container for header and search bar -->
+    <section id="image-container">
+      <img src="../resources/images/pattern-bg-desktop.png" alt="">
+    </section>
+
+    <!-- remember to float this above the image -->
+    <section id="content" class="container text-center">
+      <h3 class="row  justify-content-center">IP Address Tracker</h3>
+      
+      <div id="search-container" class="row">
+        <!-- Input field -->
+        <div class="">
+          <div class="row px-5 mx-5">
+            <input id="ip-search" type="text" class="form-control form-control-lg col" placeholder="Search for any IP address or domain" aira-label="Search for any IP address or domain">
+            <button type="button" id="icon-btn" class="btn btn-sm col-1"></button>
+          </div>
         </div>
+
       </div>
+
+      <!-- information bar that floats above both the hero and map sections -->
+      <section id="floating-info" class="container position-relative z-3">
+        <div class="bg-white shadow rounded-4 p-4 p-lg-5 text-center text-md-start">
+          <div class="row g-4 align-items-start">
+            <!-- IP Address -->
+            <div id="ip-address" class="col-12 col-md-3 info-col">
+              <h5 class="info-label text-uppercase fw-bold mb-2">IP Address</h5>
+              <p class="searched-ip"></p>
+            </div>
+
+            <!-- Location -->
+            <div id="ip-location" class="col-12 col-md-3 info-col">
+              <h5 class="info-label text-uppercase fw-bold mb-2">Location</h5>
+              <p class="searched-address"></p>
+            </div>
+
+            <!-- Timezone -->
+            <div id="ip-timezone" class="col-12 col-md-3 info-col">
+              <h5 class="info-label text-uppercase fw-bold mb-2">Timezone</h5>
+              <p class="searched-timezone">
+                UTC <!-- add offset value dynamically using the API -->
+              </p>
+            </div>
+
+            <!-- ISP -->
+            <div id="ip-isp" class="col-12 col-md-3 info-col">
+              <h5 class="info-label text-uppercase fw-bold mb-2">ISP</h5>
+              <p class="searched-isp"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- Bottom section where the map displays -->
+    <section id="map-display">
+      <div id="map"></div>
+      <!-- Dynamically added map via LeafletJS -->
+    </section>
+    
+    <div class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+      Coded by <a href="#">Your Name Here</a>.
     </div>
-
-  </section>
-
-  <!-- information bar that floats above both the hero and map sections -->
-  <section id="floating-info" class="container text-center shadow-sm p-3 mb-5 bg-body-tertiary rounded">
-
-    <div id="row" class="row">
-      <div id="ip-address" class="col">
-        <h5 class="label">IP Address</h5>
-        <p class="searched-ip"></p>
-      </div>
-
-      <div id="ip-location" class="col">
-        <h5 class="label">Location</h5>
-        <p class="searched-address"></p>
-      </div>
-
-      <div id="ip-timezone" class="col">
-        <h5 class="label">Timezone</h5>
-        <p class="searched-timezone">
-          UTC <!-- add offset value dynamically using the API -->
-        </p>
-      </div>
-
-      <div id="ip-isp" class="col">
-        <h5 class="label">ISP</h5>
-        <p class="searched-isp"></p>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- bottom section where the map displays -->
-  <section id="map-display">
-    <div id="map"></div>
-    <!-- dynamically added map via LeafletJS -->
-  </section>
-  
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
-</body>
+  </body>
 </html>
