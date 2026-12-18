@@ -30,10 +30,18 @@ function moveMapMarker(lat, lng) {
 
 // displaying results **found a cool shorthand way to write ipAddress.textContent = ipAddress.textContent + data.ip
 function displayResults(data) {
-    document.getElementById('ipAddress').textContent += data.ip
-    document.getElementById('ipLocation').textContent += `${data.city}, ${data.country_name}, ${data.zipcode}`
-    document.getElementById('ipTimezone').textContent += data.time_zone.offset
-    document.getElementById('ipISP').textContent += data.isp
+    const location = data.location
+    const locationParts = [
+        location.city,
+        location.region,
+        location.country,
+        location.postalCode
+    ].filter(Boolean)
+
+    ipAddress.textContent = data.ip || 'Unavailable'
+    ipLocation.textContent = locationParts.join(', ') || 'Unavailable'
+    ipTimezone.textContent = location.timezone ? `UTC ${location.timezone}` : 'Unavailable'
+    ipISP.textContent = data.isp || 'Unavailable'
 
     let lat = data.latitude
     let lng = data.longitude
@@ -52,33 +60,34 @@ async function getIPData(searchQuery = "", isDomain = false) {
         const param = isDomain ? "domain" : "ipAddress"
         url += `&${param} = ${searchQuery}`
     }
+    
+    // Run when the pages loads
+    window.addEventListener("DOMContentLoaded", async() => {
+        const data = await getIPData()
+        displayResults(data)
+    })
+    
+    // wiring the button to event listen
+    btn.addEventListener('click', (event) => {
+        event.preventDefault()
+        fetch(apiUrl)
+            .then(response => response.json())
+            .then(data => {
+                if(data.ip !== undefined){
+                    displayResults(data)
+                } else {
+                    alert("Enter a valid IP address.")
+                }
+            },
+            ipAddress.textContent = "",
+            ipLocation.textContent = "",
+            ipTimezone.textContent = "",
+            ipISP.textContent = ""
+        )
+    })
 
     const response = await fetch(apiUrl)
     const data = await response.json()
     return data;
 }
 
-// Run when the pages loads
-window.addEventListener("DOMContentLoaded", async() => {
-    const data = await getIPData()
-    displayResults(data)
-})
-
-// wiring the button to event listen
-btn.addEventListener('click', (event) => {
-    event.preventDefault()
-    fetch(apiUrl)
-        .then(response => response.json())
-        .then(data => {
-            if(data.ip !== undefined){
-                displayResults(data)
-            } else {
-                alert("Enter a valid IP address.")
-            }
-        },
-        ipAddress.textContent = "",
-        ipLocation.textContent = "",
-        ipTimezone.textContent = "",
-        ipISP.textContent = ""
-    )
-})
