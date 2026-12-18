@@ -4,17 +4,60 @@
 
 
 body {
-    font-family: Rubik;
+    min-height: 100vh;
+    font-family: Rubik, sans-serif;
     margin: 0;
 }
 
-/* #content {
-    z-index: 100px;
-    margin-bottom: 300px;
-} */
+#image-container {
+    height: 280px;
+    overflow: hidden;
+}
 
-.search-container {
-    max-width: 540px;
+#image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#content {
+    position: relative;
+    z-index: 3;
+    margin-top: -248px;
+    padding: 28px 24px 0;
+}
+
+#content h1 {
+    color: #fff;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 26px;
+}
+
+#search-container {
+    max-width: 555px;
+    margin: 0 auto;
+}
+
+#search-container > div,
+#search-container .row {
+    width: 100%;
+}
+
+#search-container .row {
+    flex-wrap: nowrap;
+}
+
+#ip-search {
+    height: 58px;
+    min-width: 0;
+    font-size: 18px;
+}
+
+#search-container .col-1 {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
 }
 
 #icon-btn {
@@ -32,7 +75,8 @@ body {
 }
 
 #floating-info {
-    margin-top: -5rem;
+    max-width: 1110px;
+    margin-top: 48px;
 }
 
 #ip-search {
@@ -53,6 +97,77 @@ body {
 }
 
 #map-display {
+    height: calc(100vh - 280px);
     min-height: 420px;
-    margin-top: -4rem;
+    margin-top: -72px;
+}
+
+#map {
+    background: #f3f3f3;
+}
+
+.info-col {
+    min-height: 76px;
+}
+
+@media (min-width: 768px) {
+    .info-col + .info-col {
+        border-left: 1px solid hsl(0, 0%, 84%);
+    }
+}
+
+@media (max-width: 767px) {
+    #image-container {
+        height: 300px;
+    }
+
+    #content {
+        margin-top: -268px;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    #content h1 {
+        font-size: 26px;
+        margin-bottom: 24px;
+    }
+
+    #search-container,
+    #floating-info {
+        max-width: 327px;
+    }
+
+    #ip-search {
+        height: 58px;
+        font-size: 14px;
+    }
+
+    #floating-info {
+        margin-top: 24px;
+    }
+
+    #floating-info .bg-white {
+        padding: 24px 16px !important;
+    }
+
+    #floating-info .row {
+        gap: 16px !important;
+    }
+
+    .info-col {
+        min-height: auto;
+    }
+
+    .info-label {
+        margin-bottom: 4px !important;
+    }
+
+    .info-value {
+        font-size: 20px;
+    }
+
+    #map-display {
+        height: 520px;
+        margin-top: -96px;
+    }
 }

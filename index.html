@@ -20,9 +20,9 @@
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous">
     </script>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="src/style.css">
     <script src="config.js"></script>
-    <script type="module" src="app.js" defer></script>
+    <script type="module" src="src/app.js" defer></script>
     
     <title>IP C U | IP Address Tracker</title>
   </head>
@@ -30,24 +30,23 @@
   <body>
 
     <!-- Container for header and search bar -->
-    <section id="image-container" class="z-1">
+    <section id="image-container" class="z-1" aria-hidden="true">
       <img src="../resources/images/pattern-bg-desktop.png" alt="">
     </section>
 
     <!-- remember to float this above the image -->
-    <section id="content" class="container text-center">
-      <h3 class="row justify-content-center">IP Address Tracker</h3>
+    <main id="content" class="container text-center">
+      <h1>IP Address Tracker</h1>
       
-      <div id="search-container" class="row">
+      <form id="search-container" class="row">
         <!-- Input field -->
-        <div class="">
-          <div class="row px-5 mx-5">
-            <input id="ip-search" type="text" class="form-control form-control-lg col" placeholder="Search for any IP address or domain" aira-label="Search for any IP address or domain">
-            <button type="button" id="icon-btn" class="btn btn-sm col-1"></button>
+        <div class="col-12">
+          <div class="row justify-content-center">
+            <input id="ip-search" type="text" class="form-control form-control-lg col" placeholder="Search for any IP address or domain" aria-label="Search for any IP address or domain">
+            <button type="submit" id="icon-btn" class="btn btn-sm col-1" aria-label="Search"></button>
           </div>
         </div>
-
-      </div>
+      </form>
 
       <!-- information bar that floats above both the hero and map sections -->
       <section id="floating-info" class="container position-relative z-3">
@@ -69,7 +68,7 @@
             <div id="ip-timezone" class="col-12 col-md-3 info-col">
               <p class="info-label mb-2">Timezone</p>
               <h5 class="searched-timezone info-value fw-bold mb-0">
-                UTC <!-- add offset value dynamically using the API -->
+                UTC
               </h5>
             </div>
 
@@ -81,12 +80,11 @@
           </div>
         </div>
       </section>
-
-    </section>
+    </main>
 
     <!-- Bottom section where the map displays -->
     <section id="map-display" class="flex-grow-1 position-relative z-1">
-      <div id="map"></div>
+      <div id="map" class="w-100 h-100"></div>
       <!-- Dynamically added map via LeafletJS -->
     </section>
     
