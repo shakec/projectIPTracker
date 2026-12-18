@@ -9,10 +9,6 @@ body {
     margin: 0;
 }
 
-.text {
-    text-transform: italic;
-}
-
 #image-container {
     height: 280px;
     overflow: hidden;
