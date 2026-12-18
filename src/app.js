@@ -40,7 +40,7 @@ function displayResults(data) {
      
     addressDisplay.textContent = data.ip || 'Unavailable'
     locationDisplay.textContent = locationParts.join(', ') || 'Unavailable'
-    timezoneDisplay.textContent = location.timezone ? `UTC ${location.timezone}` : 'Unavailable'
+    timezoneDisplay.textContent = loc.timezone ? `UTC ${loc.timezone}` : 'Unavailable'
     ispDisplay.textContent = data.isp || 'Unavailable'
     
     mapArea(loc.lat, loc.lng)
@@ -70,12 +70,12 @@ async function runLookup(query = '') {
         const data = await fetchIPData(query)
         displayResults(data)
     } catch (error) {
-        console.error(error)
+        console.error('Error: ', error)
     }
 }
 
 // switch from wiring the button event listen to the whole container
-searchForm?.addEventListener('click', (event) => {
+searchForm?.addEventListener('submit', (event) => {
     event.preventDefault()
     runLookup(ipSearch.value)
 })

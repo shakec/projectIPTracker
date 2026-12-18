@@ -97,14 +97,21 @@ body {
     background: #f3f3f3;
 }
 
-@media (min-width: 768px) {
-    .info-col + .info-col {
-        border-left: 1px solid hsl(0, 0%, 84%);
+/* Media Queries */
+@media (max-width: 1400px) {
+    #map-display {
+        margin-top: -800px;
     }
 }
 
 @media (max-width: 750px) {
     #map-display {
         margin-top: -300px;
+    }
+}
+
+@media (min-width: 768px) {
+    .info-col + .info-col {
+        border-left: 1px solid hsl(0, 0%, 84%);
     }
 }
