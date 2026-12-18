@@ -4,17 +4,17 @@ const MyAPIKeyMap = globalThis.config?.MyAPIKeyMap ?? ''
 
 // creating variables
 const ipSearch = document.getElementById('ip-search')
+const searchForm = document.getElementById('search-container')
 const ipAddress = document.getElementById('ip-address')
 const ipLocation = document.getElementById('ip-location')
 const ipTimezone = document.getElementById('ip-timezone')
 const ipISP = document.getElementById('ip-isp')
-const btn = document.getElementById('icon-btn')
 
 // map window display
 const map = L.map('map').setView([35.2271, -80.8431], 13) 
 
 // map data, generation with maptiler cloud —— cloud.maptiler.com/maps/streets-v4/
-L.tileLayer(`https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key=${myAPIKeyMap}`, {
+L.tileLayer(`https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key=${MyAPIKeyMap}`, {
     maxZoom: 19,
     attribution: '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>',
 }).addTo(map)
@@ -29,7 +29,7 @@ function mapArea(lat, lng) {
 }
 
 // add api url
-const apiUrl = `https://geo.ipify.org/api/v2/country?apiKey=${myAPIKeyIP}&ipAddress=${ipSearch.value}`
+const apiUrl = `https://geo.ipify.org/api/v2/country?apiKey=${MyAPIKeyIP}&ipAddress=${ipSearch.value}`
 
 // displaying results **found a cool shorthand way to write ipAddress.textContent = ipAddress.textContent + data.ip
 function displayResults(data) {
@@ -73,10 +73,10 @@ async function runLookup(query = '') {
     }
 }
 
-
-// wiring the button to event listen
-btn.addEventListener('click', (event) => {
+// switch from wiring the button event listen to the whole container
+seaerchForm?.addEventListener('click', (event) => {
     event.preventDefault()
+    runLookup(ipSearch.value)
     fetch(apiUrl)
         .then(response => response.json())
         .then(data => {
@@ -91,4 +91,9 @@ btn.addEventListener('click', (event) => {
         ipTimezone.textContent = "",
         ipISP.textContent = ""
     )
+})
+
+window.addEventListener('DOMContentLoaded', () => {
+    map.invalidatSize()
+    runLookup()
 })
