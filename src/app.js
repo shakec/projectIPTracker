@@ -1,3 +1,6 @@
+// hiding api key, decided to move here so it isn't global
+const myKey = config.MyAPIKey
+
 // creating variables
 const ipSearch = document.getElementById('ip-search')
 const ipAddress = document.getElementById('ip-address')
@@ -18,15 +21,31 @@ L.tileLayer(`https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key=${
 // add marker
 const marker = L.marker([39.9526, -75.1652]).addTo(map)
 
+// move marker to location
+function moveMapMarker(lat, lng) {
+    const newCoords = [lat, lng]
+    map.setView(newCoords, 14) // pans map window
+    marker.setLatlng(newCoords) // resets marker
+}
+
+// displaying results **found a cool shorthand way to write ipAddress.textContent = ipAddress.textContent + data.ip
+function displayResults(data) {
+    document.getElementById('ipAddress').textContent += data.ip
+    document.getElementById('ipLocation').textContent += `${data.city}, ${data.country_name}, ${data.zipcode}`
+    document.getElementById('ipTimezone').textContent += data.time_zone.offset
+    document.getElementById('ipISP').textContent += data.isp
+
+    let lat = data.latitude
+    let lng = data.longitude
+
+    mapArea(lat, lng)
+}
+
+// add api url
+const apiUrl = `https://geo.ipify.org/api/v2/country?apiKey=${myKey}&ipAddress=${ipSearch.value}`
+
 // fetch api ip geolocation data
-// base url: https://geo.ipify.org/api/v2/country?apiKey=at_HTjAHXgzADmwUdGUhk95FtQpqeIul&ipAddress=8.8.8.8
-
 async function getIPData(searchQuery = "", isDomain = false) {
-    // hiding api key, decided to move here so it isn't global
-    const myKey = config.MyAPIKey
-
-    // add api url
-    const apiUrl = `https://geo.ipify.org/api/v2/country?apiKey=${myKey}&ipAddress=${ipSearch.value}`
 
     // adding search term
     if(searchQuery) {
@@ -39,23 +58,10 @@ async function getIPData(searchQuery = "", isDomain = false) {
     return data;
 }
 
-// displaying results **found a cool shorthand way to write ipAddress.textContent = ipAddress.textContent + data.ip
-function displayResults(data) {
-    document.getElementById('ipAddress').textContent += data.ip
-    document.getElementById('ipLocation').textContent += `${data.city}, ${data.country_name}, ${data.zipcode}`
-    document.getElementById('ipTimezone').textContent += data.time_zone.offset
-    document.getElementById('ipISP').textContent += data.isp
-
-    let lat = data.latitude
-    let long = data.longitude
-
-    mapArea(lat, long)
-}
-
 // Run when the pages loads
 window.addEventListener("DOMContentLoaded", async() => {
     const data = await getIPData()
-    updateUI(data)
+    displayResults(data)
 })
 
 // wiring the button to event listen

@@ -21,7 +21,7 @@
     </script>
 
     <link rel="stylesheet" href="src/style.css">
-    <script src="config.js"></script>
+    <script src="src/config.js"></script>
     <script type="module" src="src/app.js" defer></script>
     
     <title>IP C U | IP Address Tracker</title>
@@ -36,12 +36,12 @@
 
     <!-- remember to float this above the image -->
     <main id="content" class="container text-center">
-      <h1>IP Address Tracker</h1>
+      <h1 class="h3 text-white fw-medium mb-4">IP Address Tracker</h1>
       
       <form id="search-container" class="row">
         <!-- Input field -->
-        <div class="col-12">
-          <div class="row justify-content-center">
+        <div class="">
+          <div class="row justify-content-center position-relative z-3">
             <input id="ip-search" type="text" class="form-control form-control-lg col" placeholder="Search for any IP address or domain" aria-label="Search for any IP address or domain">
             <button type="submit" id="icon-btn" class="btn btn-sm col-1" aria-label="Search"></button>
           </div>

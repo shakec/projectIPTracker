@@ -21,17 +21,8 @@ body {
 }
 
 #content {
-    position: relative;
-    z-index: 3;
     margin-top: -248px;
     padding: 28px 24px 0;
-}
-
-#content h1 {
-    color: #fff;
-    font-size: 30px;
-    font-weight: 500;
-    margin-bottom: 26px;
 }
 
 #search-container {
@@ -63,7 +54,7 @@ body {
 #icon-btn {
     background-image: url('../resources/images/icon-arrow.svg');
     background-repeat: no-repeat;
-    background-position: left 8px center;
+    background-position: left 24px center;
     background-color: #000;
     border-style: none;
     border-radius: 0 8px 8px 0;
@@ -99,7 +90,7 @@ body {
 #map-display {
     height: calc(100vh - 280px);
     min-height: 420px;
-    margin-top: -72px;
+    margin-top: -100px;
 }
 
 #map {
@@ -109,5 +100,11 @@ body {
 @media (min-width: 768px) {
     .info-col + .info-col {
         border-left: 1px solid hsl(0, 0%, 84%);
+    }
+}
+
+@media (max-width: 750px) {
+    #map-display {
+        margin-top: -300px;
     }
 }
