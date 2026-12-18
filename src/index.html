@@ -30,13 +30,13 @@
   <body>
 
     <!-- Container for header and search bar -->
-    <section id="image-container">
+    <section id="image-container" class="z-1">
       <img src="../resources/images/pattern-bg-desktop.png" alt="">
     </section>
 
     <!-- remember to float this above the image -->
     <section id="content" class="container text-center">
-      <h3 class="row  justify-content-center">IP Address Tracker</h3>
+      <h3 class="row justify-content-center">IP Address Tracker</h3>
       
       <div id="search-container" class="row">
         <!-- Input field -->
@@ -55,28 +55,28 @@
           <div class="row g-4 align-items-start">
             <!-- IP Address -->
             <div id="ip-address" class="col-12 col-md-3 info-col">
-              <h5 class="info-label text-uppercase fw-bold mb-2">IP Address</h5>
-              <p class="searched-ip"></p>
+              <p class="info-label mb-2">IP Address</p>
+              <h5 class="searched-ip info-value fw-bold mb-0"></h5>
             </div>
 
             <!-- Location -->
             <div id="ip-location" class="col-12 col-md-3 info-col">
-              <h5 class="info-label text-uppercase fw-bold mb-2">Location</h5>
-              <p class="searched-address"></p>
+              <p class="info-label mb-2">Location</p>
+              <h5 class="searched-address info-value fw-bold mb-0"></h5>
             </div>
 
             <!-- Timezone -->
             <div id="ip-timezone" class="col-12 col-md-3 info-col">
-              <h5 class="info-label text-uppercase fw-bold mb-2">Timezone</h5>
-              <p class="searched-timezone">
+              <p class="info-label mb-2">Timezone</p>
+              <h5 class="searched-timezone info-value fw-bold mb-0">
                 UTC <!-- add offset value dynamically using the API -->
-              </p>
+              </h5>
             </div>
 
             <!-- ISP -->
             <div id="ip-isp" class="col-12 col-md-3 info-col">
-              <h5 class="info-label text-uppercase fw-bold mb-2">ISP</h5>
-              <p class="searched-isp"></p>
+              <p class="info-label mb-2">ISP</p>
+              <h5 class="searched-isp info-value fw-bold mb-0"></h5>
             </div>
           </div>
         </div>
@@ -85,7 +85,7 @@
     </section>
 
     <!-- Bottom section where the map displays -->
-    <section id="map-display">
+    <section id="map-display" class="flex-grow-1 position-relative z-1">
       <div id="map"></div>
       <!-- Dynamically added map via LeafletJS -->
     </section>

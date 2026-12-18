@@ -5,12 +5,17 @@
 
 body {
     font-family: Rubik;
+    margin: 0;
 }
 
 /* #content {
     z-index: 100px;
     margin-bottom: 300px;
 } */
+
+.search-container {
+    max-width: 540px;
+}
 
 #icon-btn {
     background-image: url('../resources/images/icon-arrow.svg');
@@ -21,11 +26,33 @@ body {
     border-radius: 0 8px 8px 0;
 } 
 
+#icon-btn:hover,
+#icon-btn:focus {
+    background-color: hsl(0, 0%, 29%);
+}
+
+#floating-info {
+    margin-top: -5rem;
+}
+
 #ip-search {
     border-radius: 8px 0 0 8px
 }
 
-.label {
+.info-label {
     text-transform: uppercase;
-    font-size: small;
+    font-size: x-small;
+    font-weight: 500;
+    letter-spacing: .12em;
+    color: hsl(0, 0%, 17%);
+}
+
+.info-value {
+    font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+    color: hsl(0, 0%, 17%);
+}
+
+#map-display {
+    min-height: 420px;
+    margin-top: -4rem;
 }
