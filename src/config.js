@@ -1,8 +1,5 @@
-const configIP = {
-    MyAPIKeyIP: "at_HTjAHXgzADmwUdGUhk95FtQpqeIul"
-}
-
-const configMap = {
-    MyAPIKeyMap:
-    "rDehFu1wbxbkk9mez0QK"
+// Storing my keys
+window.config = {
+    MyAPIKeyMap: 'rDehFu1wbxbkk9mez0QK',
+    MyAPIKeyIP: 'at_HTjAHXgzADmwUdGUhk95FtQpqeIul'
 }

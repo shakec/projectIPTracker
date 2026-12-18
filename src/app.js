@@ -1,6 +1,6 @@
-// hiding api key, decided to move here so it isn't global
-const myKeyIP = configIP.MyAPIKeyIP
-const myKeyMap = configMap.MyAPIKeyMap
+// making api keys global
+const MyAPIKeyIP = globalThis.config?.MyAPIKeyIP ?? ''
+const MyAPIKeyMap = globalThis.config?.MyAPIKeyMap ?? ''
 
 // creating variables
 const ipSearch = document.getElementById('ip-search')
@@ -11,32 +11,39 @@ const ipISP = document.getElementById('ip-isp')
 const btn = document.getElementById('icon-btn')
 
 // map window display
-const map = L.map('map').setView([39.9526, -75.1652], 13) 
+const map = L.map('map').setView([35.2271, -80.8431], 13) 
 
 // map data, generation with maptiler cloud —— cloud.maptiler.com/maps/streets-v4/
-L.tileLayer(`https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key=${myKeyMap}`, {
+L.tileLayer(`https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key=${myAPIKeyMap}`, {
     maxZoom: 19,
     attribution: '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>',
 }).addTo(map)
 
 // add marker
-const marker = L.marker([39.9526, -75.1652]).addTo(map)
+const marker = L.marker([35.2271, -80.8431]).addTo(map)
+
+function mapArea(lat, lng) {
+    const newCoords = [lat, lng];
+    map.setView(newCoords, 14); // Moves the map camera
+    marker.setLatLng(newCoords); // Moves the existing pin
+}
 
 // add api url
-const apiUrl = `https://geo.ipify.org/api/v2/country?apiKey=${myKeyIP}&ipAddress=${ipSearch.value}`
+const apiUrl = `https://geo.ipify.org/api/v2/country?apiKey=${myAPIKeyIP}&ipAddress=${ipSearch.value}`
 
 // displaying results **found a cool shorthand way to write ipAddress.textContent = ipAddress.textContent + data.ip
-function displayResults(data) { 
+function displayResults(data) {
+    const loc = data.location ?? {}
+    const locationParts = [loc.city, loc.region, loc.zipcode, loc.country].filter(Boolean)
+     
     ipAddress.textContent = data.ip || 'Unavailable'
     ipLocation.textContent = locationParts.join(', ') || 'Unavailable'
     ipTimezone.textContent = location.timezone ? `UTC ${location.timezone}` : 'Unavailable'
     ipISP.textContent = data.isp || 'Unavailable'
     
-    let lat = data.location.latitude
-    let lng = data.location.longitude
-
-    mapArea(lat, lng)
+    mapArea(loc.lat, loc.lng)
 }
+
 
 // wiring the button to event listen
 btn.addEventListener('click', (event) => {
