@@ -106,68 +106,8 @@ body {
     background: #f3f3f3;
 }
 
-.info-col {
-    min-height: 76px;
-}
-
 @media (min-width: 768px) {
     .info-col + .info-col {
         border-left: 1px solid hsl(0, 0%, 84%);
-    }
-}
-
-@media (max-width: 767px) {
-    #image-container {
-        height: 300px;
-    }
-
-    #content {
-        margin-top: -268px;
-        padding-left: 24px;
-        padding-right: 24px;
-    }
-
-    #content h1 {
-        font-size: 26px;
-        margin-bottom: 24px;
-    }
-
-    #search-container,
-    #floating-info {
-        max-width: 327px;
-    }
-
-    #ip-search {
-        height: 58px;
-        font-size: 14px;
-    }
-
-    #floating-info {
-        margin-top: 24px;
-    }
-
-    #floating-info .bg-white {
-        padding: 24px 16px !important;
-    }
-
-    #floating-info .row {
-        gap: 16px !important;
-    }
-
-    .info-col {
-        min-height: auto;
-    }
-
-    .info-label {
-        margin-bottom: 4px !important;
-    }
-
-    .info-value {
-        font-size: 20px;
-    }
-
-    #map-display {
-        height: 520px;
-        margin-top: -96px;
     }
 }
