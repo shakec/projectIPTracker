@@ -5,10 +5,10 @@ const MyAPIKeyMap = globalThis.config?.MyAPIKeyMap ?? ''
 // creating variables
 const ipSearch = document.getElementById('ip-search')
 const searchForm = document.getElementById('search-container')
-const ipAddress = document.getElementById('ip-address')
-const ipLocation = document.getElementById('ip-location')
-const ipTimezone = document.getElementById('ip-timezone')
-const ipISP = document.getElementById('ip-isp')
+const addressDisplay = document.getElementById('address-display')
+const locationDisplay = document.getElementById('location-display')
+const timezoneDisplay = document.getElementById('timezone-display')
+const ispDisplay = document.getElementById('isp-display')
 
 // map window display
 const map = L.map('map').setView([35.2271, -80.8431], 13) 
@@ -23,23 +23,25 @@ L.tileLayer(`https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key=${
 const marker = L.marker([35.2271, -80.8431]).addTo(map)
 
 function mapArea(lat, lng) {
+    if (typeof lat !== 'number' || typeof lng !== 'number') return
     const newCoords = [lat, lng];
     map.setView(newCoords, 14); // Moves the map camera
     marker.setLatLng(newCoords); // Moves the existing pin
 }
 
-// add api url
-const apiUrl = `https://geo.ipify.org/api/v2/country?apiKey=${MyAPIKeyIP}&ipAddress=${ipSearch.value}`
+function isDomain(value) {
+    return /[a-zA-Z]/.test(value) && !/^(\d{1,3}\.){3}\d{1,3}$/.test(value)
+}
 
 // displaying results **found a cool shorthand way to write ipAddress.textContent = ipAddress.textContent + data.ip
 function displayResults(data) {
     const loc = data.location ?? {}
-    const locationParts = [loc.city, loc.region, loc.zipcode, loc.country].filter(Boolean)
+    const locationParts = [loc.city, loc.region, loc.postalCode, loc.country].filter(Boolean)
      
-    ipAddress.textContent = data.ip || 'Unavailable'
-    ipLocation.textContent = locationParts.join(', ') || 'Unavailable'
-    ipTimezone.textContent = location.timezone ? `UTC ${location.timezone}` : 'Unavailable'
-    ipISP.textContent = data.isp || 'Unavailable'
+    addressDisplay.textContent = data.ip || 'Unavailable'
+    locationDisplay.textContent = locationParts.join(', ') || 'Unavailable'
+    timezoneDisplay.textContent = location.timezone ? `UTC ${location.timezone}` : 'Unavailable'
+    ispDisplay.textContent = data.isp || 'Unavailable'
     
     mapArea(loc.lat, loc.lng)
 }
@@ -69,31 +71,16 @@ async function runLookup(query = '') {
         displayResults(data)
     } catch (error) {
         console.error(error)
-        alert('Enter a valid IP address or domain')
     }
 }
 
 // switch from wiring the button event listen to the whole container
-seaerchForm?.addEventListener('click', (event) => {
+searchForm?.addEventListener('click', (event) => {
     event.preventDefault()
     runLookup(ipSearch.value)
-    fetch(apiUrl)
-        .then(response => response.json())
-        .then(data => {
-            if(data.ip !== undefined){
-                displayResults(data)
-            } else {
-                alert("Enter a valid IP address.")
-            }
-        },
-        ipAddress.textContent = "",
-        ipLocation.textContent = "",
-        ipTimezone.textContent = "",
-        ipISP.textContent = ""
-    )
 })
 
 window.addEventListener('DOMContentLoaded', () => {
-    map.invalidatSize()
+    map.invalidateSize()
     runLookup()
 })
