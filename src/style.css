@@ -98,12 +98,6 @@ body {
 }
 
 /* Media Queries */
-@media (max-width: 1400px) {
-    #map-display {
-        margin-top: -800px;
-    }
-}
-
 @media (max-width: 750px) {
     #map-display {
         margin-top: -300px;
