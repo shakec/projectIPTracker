@@ -21,7 +21,7 @@ const marker = L.marker([39.9526, -75.1652]).addTo(map)
 // fetch api ip geolocation data
 // base url: https://geo.ipify.org/api/v2/country?apiKey=at_HTjAHXgzADmwUdGUhk95FtQpqeIul&ipAddress=8.8.8.8
 
-async function getIP(searchQuery = "", isDomain = false) {
+async function getIPData(searchQuery = "", isDomain = false) {
     // hiding api key, decided to move here so it isn't global
     const myKey = config.MyAPIKey
 
@@ -31,10 +31,10 @@ async function getIP(searchQuery = "", isDomain = false) {
     // adding search term
     if(searchQuery) {
         const param = isDomain ? "domain" : "ipAddress"
-        url += ${param}=${searchQuery}
+        url += `&${param} = ${searchQuery}`
     }
 
-    const response = await fetch(url)
+    const response = await fetch(apiUrl)
     const data = await response.json()
     return data;
 }
@@ -52,6 +52,12 @@ function displayResults(data) {
     mapArea(lat, long)
 }
 
+// Run when the pages loads
+window.addEventListener("DOMContentLoaded", async() => {
+    const data = await getIPData()
+    updateUI(data)
+})
+
 // wiring the button to event listen
 btn.addEventListener('click', (event) => {
     event.preventDefault()
@@ -64,5 +70,9 @@ btn.addEventListener('click', (event) => {
                 alert("Enter a valid IP address.")
             }
         },
+        ipAddress.textContent = "",
+        ipLocation.textContent = "",
+        ipTimezone.textContent = "",
+        ipISP.textContent = ""
     )
 })
