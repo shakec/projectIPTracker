@@ -1,9 +1,11 @@
-# IP --don't-- C U | IP Address Tracker
+# IP *don't* C U | IP Address Tracker
 
 url: https://github.com/shakec/projectIPTracker.git
 
-## HTML
+This project although really fun was stressful; jumping right into the deep end of API was not the business but I did learn a thing or two. I feel more and more like an engineer as I stare at documentation
 
+## HTML
+The html
 ## CSS
 
 ## JavaScript
