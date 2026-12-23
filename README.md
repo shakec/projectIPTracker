@@ -1,6 +1,6 @@
 # IP *don't* C U | IP Address Tracker
 
-url: https://github.com/shakec/projectIPTracker.git
+url: https://github.com/shakec/projectIPTracker
 
 This project although really fun was stressful; jumping right into the deep end of API was not the business but I did learn a thing or two. I feel more and more like an engineer as I stare at documentation, though I must admit, I did not immediately understand how [IPify](https://geo.ipify.org/) initially fit into this project, more on this later. I chose the IP Tracker because I thought it would be a good challenge with an okay amount of difficulty, but I needed more help than I was prepared for. I had to look at videos to get my barrings with using Leaflet and IPify. So, here are a few of my insights and challenges, with each step:
 
