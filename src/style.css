@@ -52,10 +52,9 @@ body {
 }
 
 #icon-btn {
-    background-image: url('../resources/images/icon-arrow.svg');
+    background-image: url('../icon-arrow.svg');
     background-repeat: no-repeat;
     background-position: left 24px center;
-    background-color: #000;
     border-style: none;
     border-radius: 0 8px 8px 0;
 } 
